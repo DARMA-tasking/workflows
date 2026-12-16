@@ -34,6 +34,15 @@ jobs:
       fail-fast: false
       matrix:
         target: ${{ fromJson(needs.prepare.outputs.targets) }}
+        # These toolchains fail the VT smoke test since VT moved to C++20.
+        # Keep their Bake definitions until downstream CI migrates.
+        exclude:
+          - target: amd64-ubuntu-20-04-clang-9-cpp
+          - target: amd64-ubuntu-20-04-clang-10-cpp
+          - target: amd64-ubuntu-22-04-clang-11-cpp
+          - target: amd64-ubuntu-20-04-gcc-9-cpp
+          - target: amd64-ubuntu-20-04-gcc-9-cuda-11-4-3-cpp
+          - target: amd64-ubuntu-20-04-gcc-9-cuda-12-2-0-cpp
 
     steps:
       - name: Login to DockerHub
